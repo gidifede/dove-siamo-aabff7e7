@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<title>Piattaforma di due diligence · dove siamo</title>
+<style>
+:root{
+  --fondo:#f5f7f6; --carta:#ffffff; --testo:#17211d; --testo2:#55625c; --linea:#d9e0dc; --linea2:#b9c4be;
+  --verde:#22644b; --verde-t:#e3f0ea; --blu:#2563a8; --blu-t:#e4edf8; --viola:#6d5a9c; --viola-t:#ece8f5;
+  --ambra:#b45309; --ambra-t:#fcecd6; --grigio:#75827b; --grigio-t:#eaeeec; --su:#ffffff; --ombra:0 1px 2px rgba(20,40,30,.06);
+}
+@media (prefers-color-scheme:dark){:root{
+  --fondo:#121715; --carta:#1b2220; --testo:#ebf0ed; --testo2:#a5b2ab; --linea:#303a36; --linea2:#4b5852;
+  --verde:#6cc3a0; --verde-t:#1f3a30; --blu:#84b4ea; --blu-t:#1f3047; --viola:#b6a4e3; --viola-t:#302a45;
+  --ambra:#f0a857; --ambra-t:#43301a; --grigio:#93a099; --grigio-t:#29312e; --su:#101513; --ombra:none;
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:68px; interpolate-size:allow-keywords; -webkit-text-size-adjust:100%}
+body{margin:0; background:var(--fondo); color:var(--testo); font:17px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif; overflow-wrap:break-word}
+.largo{max-width:1120px; margin:0 auto; padding:0 28px}
+h1,h2,h3,p,ul,ol{margin:0; padding:0}
+a{color:var(--verde)}
+:focus-visible{outline:3px solid var(--blu); outline-offset:2px; border-radius:6px}
+button{font:inherit; color:inherit; cursor:pointer}
+[hidden]{display:none!important}
+
+/* barra in alto */
+.barra{position:sticky; top:0; z-index:5; background:var(--fondo); border-bottom:1px solid var(--linea)}
+.barra .largo{display:flex; align-items:center; gap:22px; min-height:52px}
+.barra b{font-weight:600; margin-right:auto}
+.barra a{color:var(--testo2); text-decoration:none; font-size:15px; padding:6px 0}
+.barra a:hover{color:var(--testo); text-decoration:underline; text-underline-offset:4px}
+.tasto{background:var(--carta); border:1px solid var(--linea2); border-radius:8px; padding:6px 14px; font-size:15px; white-space:nowrap}
+.tasto:hover{border-color:var(--verde)}
+
+/* sopra la piega */
+.testa{padding-top:38px; padding-bottom:20px}
+h1{font-size:42px; line-height:1.14; font-weight:650; letter-spacing:-.02em; max-width:21em; text-wrap:balance}
+.sotto{font-size:21px; line-height:1.45; color:var(--testo2); margin-top:12px; max-width:46em}
+.numeri{display:grid; grid-template-columns:repeat(3,1fr); gap:32px; margin-top:32px}
+.numeri div{border-top:3px solid var(--verde); padding-top:12px}
+.numeri strong{display:block; font-size:46px; line-height:1.1; font-weight:650; letter-spacing:-.02em}
+.numeri span{display:block; font-size:16px; margin-top:6px}
+.numeri small{display:block; color:var(--testo2); font-size:14.5px}
+.nota{color:var(--testo2); font-size:15px; margin-top:16px}
+.strada{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:12px; margin-top:26px}
+.strada a{display:block; background:var(--carta); border:1px solid var(--linea); border-radius:12px; padding:14px 18px 15px; color:var(--testo); text-decoration:none; box-shadow:var(--ombra)}
+.strada a:hover{border-color:var(--verde)}
+.strada a.ora{border:2px solid var(--verde)}
+.strada .riga{display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; font-size:14.5px; color:var(--testo2)}
+.strada b{display:block; font-size:20px; font-weight:600; margin:5px 0 2px; line-height:1.3}
+.strada p{font-size:15px; line-height:1.45; color:var(--testo2)}
+
+/* stati */
+.stato{display:inline-flex; align-items:center; gap:7px; border-radius:99px; padding:3px 12px 3px 9px; font-size:14px; font-weight:600; line-height:1.4; color:var(--testo); background:var(--t); white-space:nowrap}
+.stato svg{width:14px; height:14px; color:var(--c); flex:none}
+.fatto{--c:var(--verde); --t:var(--verde-t)} .quasi{--c:var(--blu); --t:var(--blu-t)} .spento{--c:var(--viola); --t:var(--viola-t)}
+.fermo{--c:var(--ambra); --t:var(--ambra-t)} .aprire{--c:var(--grigio); --t:var(--grigio-t)}
+
+/* sezioni */
+section{padding-top:60px}
+h2{font-size:30px; line-height:1.2; font-weight:650; letter-spacing:-.015em; text-wrap:balance}
+h3{font-size:18px; font-weight:600; line-height:1.35}
+.intro{color:var(--testo2); margin-top:8px; max-width:44em}
+.sottotit{margin-top:44px; font-size:22px}
+
+/* barra degli stati */
+.conto{display:grid; grid-template-columns:2fr 1fr 1fr 1fr 3fr; gap:2px; margin-top:26px}
+.conto div{display:flex; gap:2px}
+.conto a{flex:1; height:34px; display:grid; place-items:center; background:var(--c); color:var(--su); font-size:14px; font-weight:600; text-decoration:none}
+.conto .aprire a{background:var(--grigio-t); color:var(--testo); box-shadow:inset 0 0 0 1.5px var(--c)}
+.conto div:first-child a:first-child{border-radius:6px 0 0 6px} .conto div:last-child a:last-child{border-radius:0 6px 6px 0}
+.conto a:hover{filter:brightness(1.12)}
+.legenda{display:flex; flex-wrap:wrap; gap:6px 22px; list-style:none; margin-top:12px; font-size:15px}
+.legenda li{display:flex; align-items:center; gap:7px}
+.legenda svg{width:14px; height:14px; color:var(--c)}
+.filtri{display:flex; flex-wrap:wrap; gap:8px; margin:26px 0 14px}
+.filtri button{background:var(--carta); border:1px solid var(--linea2); border-radius:99px; padding:6px 15px; font-size:15px}
+.filtri button:hover{border-color:var(--verde)}
+.filtri button[aria-pressed=true]{background:var(--verde); border-color:var(--verde); color:var(--su); font-weight:600}
+
+/* schede */
+details{background:var(--carta); border:1px solid var(--linea); border-radius:12px; margin-top:10px; box-shadow:var(--ombra)}
+details[open]{border-color:var(--linea2)}
+summary{list-style:none; cursor:pointer; padding:16px 20px; display:flex; align-items:center; gap:16px; border-radius:12px; font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary:hover .freccia{color:var(--verde)}
+summary>.tit{flex:1; min-width:0}
+summary .tit small{display:block; font-size:15.5px; line-height:1.45; font-weight:400; color:var(--testo2); margin-top:2px}
+.nome{font-size:19px; line-height:1.3}
+.num{font-size:19px; color:var(--testo2); width:1.1em; flex:none; font-weight:600; align-self:flex-start; line-height:1.3}
+.freccia{width:18px; height:18px; flex:none; color:var(--testo2); transition:transform .2s}
+details[open]>summary .freccia{transform:rotate(180deg)}
+.dentro{padding:0 20px 20px}
+.blocco .dentro{padding-left:57px}
+.dentro>*+*{margin-top:12px}
+.dentro ul,.colonna ul{padding-left:1.1em}
+.dentro li+li{margin-top:6px}
+details::details-content{height:0; overflow:clip; opacity:0; transition:height .22s ease,opacity .22s ease,content-visibility .22s allow-discrete}
+details[open]::details-content{height:auto; opacity:1}
+.piccola summary{padding:12px 18px; font-size:16px}
+.piccola .dentro{padding:0 18px 16px; font-size:16px}
+
+.foto{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+figure{margin:0}
+.foto button{display:block; width:100%; padding:0; border:1px solid var(--linea2); border-radius:8px; overflow:hidden; background:none; cursor:zoom-in}
+.foto img{display:block; width:100%; height:auto}
+figcaption{font-size:14.5px; color:var(--testo2); margin-top:7px; line-height:1.45}
+dialog{border:0; padding:0; background:transparent; width:min(1280px,96vw); max-width:none; max-height:94vh; overflow:auto}
+dialog::backdrop{background:rgba(8,14,11,.82)}
+dialog img{display:block; width:100%; min-width:760px; height:auto; border-radius:8px}
+dialog button{position:sticky; left:0; top:0; margin-bottom:8px}
+
+/* confronto */
+.colonne{display:grid; grid-template-columns:repeat(3,1fr); gap:34px; margin-top:26px}
+.colonna{border-top:3px solid var(--c); padding-top:14px}
+.colonna h3{margin-bottom:10px}
+.colonna li{font-size:16px; line-height:1.45; margin-top:9px}
+.colonna li::marker{color:var(--c)}
+.diverso{margin-top:34px; border-top:3px solid var(--blu); padding-top:14px}
+.scambio{display:grid; grid-template-columns:1fr 1.7fr; gap:14px; margin-top:14px}
+.scambio div{background:var(--carta); border:1px solid var(--linea); border-radius:12px; padding:14px 18px}
+.scambio small{color:var(--testo2); font-size:14.5px; display:block; margin-bottom:3px}
+.perche{margin-top:12px; max-width:46em}
+
+.urgente{border:2px solid var(--ambra)!important}
+.dopo{display:grid; grid-template-columns:1fr 1fr; gap:34px}
+.dopo h2{font-size:24px; margin:10px 0 8px}
+.dopo ul{padding-left:1.1em; margin-top:6px}
+footer{margin-top:64px; border-top:1px solid var(--linea); padding:22px 0 40px; color:var(--testo2); font-size:14.5px}
+h4{margin:0; font-size:16px; font-weight:600}
+.dentro>*+h4{margin-top:24px} .dentro>h4+*{margin-top:8px}
+.consegne{list-style:none; padding:0!important}
+.consegne>li{display:grid; grid-template-columns:128px 1fr; gap:4px 16px; padding:10px 0; border-top:1px solid var(--linea); margin:0!important}
+.consegne time{font-weight:600; font-size:15.5px; font-variant-numeric:tabular-nums}
+.consegne ul{margin-top:6px; font-size:15.5px; color:var(--testo2)}
+.glossa{font-size:14.5px; color:var(--testo2)}
+.tempo{margin-top:26px; position:relative}
+.assi,.corsia{display:grid; grid-template-columns:190px 1fr; align-items:center}
+.assi{font-size:14px; color:var(--testo2)}
+.assi div{position:relative; height:26px; margin:0 16px}
+.assi span{position:absolute; white-space:nowrap}
+.corsia{border-top:1px solid var(--linea); height:46px; font-size:15.5px}
+.corsia:last-of-type{border-bottom:1px solid var(--linea)}
+.pista{position:relative; height:100%; margin:0 16px}
+.pista::before{content:""; position:absolute; left:30.7%; top:0; bottom:0; border-left:1px dashed var(--linea2)}
+.pista a{position:absolute; top:50%; width:28px; height:28px; margin:-14px 0 0 -14px; border-radius:50%; background:var(--verde); color:var(--su); display:grid; place-items:center; font-size:14px; font-weight:600; text-decoration:none; box-shadow:0 0 0 2px var(--fondo)}
+.pista a:hover{filter:brightness(1.12)}
+.passi{list-style:none; counter-reset:p; margin-top:20px}
+.passi li{counter-increment:p; display:grid; grid-template-columns:34px 1fr; padding:12px 0; border-top:1px solid var(--linea)}
+.passi li::before{content:counter(p); font-weight:650; font-size:19px; line-height:1.4; color:var(--verde)}
+
+@media (max-width:760px){
+  .testa{display:flex; flex-direction:column} .testa .nota{order:2}
+  .strada p{display:none} .strada a{padding:9px 14px} .strada b{margin:1px 0 0; font-size:18px}
+  .consegne>li{grid-template-columns:1fr}
+  .assi,.corsia{grid-template-columns:1fr} .assi>b{display:none}
+  .assi div,.pista{margin:0 11px} .corsia{height:auto; padding:8px 0 6px} .pista{height:26px}
+  .pista a{width:20px; height:20px; margin:-10px 0 0 -10px; font-size:12px; box-shadow:0 0 0 1px var(--fondo)}
+  body{font-size:16.5px}
+  .largo{padding:0 18px}
+  .barra a{display:none}
+  .testa{padding-top:22px}
+  h1{font-size:28px} .sotto{font-size:17.5px; margin-top:8px}
+  .numeri{grid-template-columns:1fr; gap:12px; margin-top:20px}
+  .numeri div{display:grid; grid-template-columns:104px 1fr; column-gap:14px; align-items:start; padding-top:9px; border-top-width:2px}
+  .numeri strong{font-size:31px; grid-row:span 2} .numeri .data{font-size:23px; line-height:1.2}
+  .numeri span{margin-top:3px; font-size:15.5px; line-height:1.4}
+  .numeri small{grid-column:2}
+  .strada,.colonne,.scambio,.foto,.dopo{grid-template-columns:1fr}
+  .strada{gap:8px; margin-top:18px} .colonne{gap:26px}
+  section{padding-top:46px} h2{font-size:25px}
+  .blocco summary{flex-wrap:wrap; gap:6px 10px; padding:14px 16px; position:relative}
+  .blocco .tit{flex:1 1 70%; padding-right:20px}
+  .blocco .stato{margin-left:31px}
+  .blocco .freccia{position:absolute; right:14px; top:18px}
+  .blocco .dentro,.dentro{padding-left:16px; padding-right:16px}
+}
+@media (prefers-reduced-motion:reduce){*,*::details-content{transition:none!important} html{scroll-behavior:auto}}
+@media print{.barra,.filtri,.freccia{display:none!important} body{background:#fff} details{break-inside:avoid; box-shadow:none} section{padding-top:28px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-fatto" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.5 8.3l2.4 2.4 4.6-5" fill="none" stroke="var(--su)" stroke-width="2"/></symbol>
+  <symbol id="i-quasi" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 1a7 7 0 1 1-7 7h7z" fill="currentColor"/></symbol>
+  <symbol id="i-spento" viewBox="0 0 16 16"><path d="M8 1v6M4.2 3.6a6 6 0 1 0 7.6 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-fermo" viewBox="0 0 16 16"><path d="M5 2v12M11 2v12" stroke="currentColor" stroke-width="3.4"/></symbol>
+  <symbol id="i-aprire" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.8" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-giu" viewBox="0 0 18 18"><path d="M4 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<nav class="barra" aria-label="Sezioni"><div class="largo">
+  <b>Dove siamo</b>
+  <a href="#tappa-a">Gli otto blocchi</a><a href="#consegne">Consegne</a><a href="#mock">Rispetto al mock</a><a href="#passi">Prossimi passi</a><a href="#decisioni">Decisioni</a><a href="#tappa-b">Le tappe dopo</a>
+  <button class="tasto" id="tutto" type="button">Apri tutto</button>
+</div></nav>
+
+<main class="largo">
+<header class="testa">
+  <h1>Il mock che abbiamo disegnato sta diventando un prodotto vero.</h1>
+  <p class="sotto">Oggi si percorre dall'inizio alla fine su un computer, con dati inventati. Non è ancora online.</p>
+  <div class="numeri">
+    <div><strong>11</strong><span>consegne entrate nel prodotto in 32 ore</span><small>dalle 14:13 del 30 dicembre alle 22:03 del 31</small></div>
+    <div><strong>13–15</strong><span>consegne che restano per chiudere la prima tappa</span></div>
+    <div><strong class="data">3–4 gennaio</strong><span>la stima per chiudere la prima tappa</span><small>Nel caso sfavorevole, il 9.</small></div>
+  </div>
+  <p class="nota">Una consegna è un pezzo di prodotto finito, provato da chi non l'ha scritto e approvato da un revisore indipendente.</p>
+  <nav class="strada" aria-label="La strada, in tre tappe">
+    <a class="ora" href="#tappa-a"><span class="riga">Tappa A <span class="stato quasi"><svg aria-hidden="true"><use href="#i-quasi"/></svg>In corso</span></span><b>Funziona in locale</b><p>Tutto ciò che si può costruire e provare su un computer.</p></a>
+    <a href="#tappa-b"><span class="riga">Tappa B <span class="stato aprire"><svg aria-hidden="true"><use href="#i-aprire"/></svg>Da aprire</span></span><b>Online</b><p>La piattaforma su cloud.</p></a>
+    <a href="#tappa-c"><span class="riga">Tappa C <span class="stato aprire"><svg aria-hidden="true"><use href="#i-aprire"/></svg>Dopo</span></span><b>Con dati veri</b><p>Una prova con modello e fornitori veri.</p></a>
+  </nav>
+</header>
+
+<section id="tappa-a">
+  <h2>Tappa A · Funziona in locale: gli otto blocchi</h2>
+  <p class="intro">Tutto ciò che si può costruire e provare su un computer: senza cloud, senza spese, con dati inventati. Il 30 dicembre abbiamo chiuso una dimostrazione ridotta: undici percorsi fatti dall'inizio alla fine. Ora completiamo le funzioni, in otto blocchi.</p>
+
+  <div class="conto" role="group" aria-label="Conto degli stati degli otto blocchi: 2 fatti, 1 quasi, 1 costruito e spento, 1 fermo per una decisione, 3 da aprire">
+    <div class="fatto"><a href="#blocco-1" title="1 · Persone: fatto">1</a><a href="#blocco-4" title="4 · Versioni: fatto">4</a></div>
+    <div class="quasi"><a href="#blocco-3" title="3 · Guardiano e ripresa: quasi">3</a></div>
+    <div class="spento"><a href="#blocco-5" title="5 · Parere legale: costruito, spento">5</a></div>
+    <div class="fermo"><a href="#blocco-2" title="2 · Inviti e «Nuovo cliente»: fermo per una decisione">2</a></div>
+    <div class="aprire"><a href="#blocco-6" title="6 · Console e pagine dell'amministratore: da aprire">6</a><a href="#blocco-7" title="7 · Continuità: da aprire">7</a><a href="#blocco-8" title="8 · Chiusura: da aprire">8</a></div>
+  </div>
+  <ul class="legenda">
+    <li class="fatto"><svg aria-hidden="true"><use href="#i-fatto"/></svg><b>2</b> fatti</li>
+    <li class="quasi"><svg aria-hidden="true"><use href="#i-quasi"/></svg><b>1</b> quasi</li>
+    <li class="spento"><svg aria-hidden="true"><use href="#i-spento"/></svg><b>1</b> costruito e spento</li>
+    <li class="fermo"><svg aria-hidden="true"><use href="#i-fermo"/></svg><b>1</b> fermo per una decisione</li>
+    <li class="aprire"><svg aria-hidden="true"><use href="#i-aprire"/></svg><b>3</b> da aprire</li>
+  </ul>
+
+  <div class="filtri" role="group" aria-label="Mostra i blocchi per stato">
+    <button type="button" data-f="tutti" aria-pressed="true">Tutti</button>
+    <button type="button" data-f="fatti" aria-pressed="false">Fatti</button>
+    <button type="button" data-f="corso" aria-pressed="false">In corso</button>
+    <button type="button" data-f="fermi" aria-pressed="false">Fermi</button>
+    <button type="button" data-f="aprire" aria-pressed="false">Da aprire</button>
+  </div>
+
+  <div id="blocchi">
+  <details class="blocco" id="blocco-1" data-s="fatti">
+    <summary><span class="num">1</span><span class="tit"><span class="nome">Persone</span><small>L'amministratore del cliente vede i colleghi, cambia un ruolo, toglie un accesso.</small></span><span class="stato fatto"><svg aria-hidden="true"><use href="#i-fatto"/></svg>Fatto</span><svg class="freccia" aria-hidden="true"><use href="#i-giu"/></svg></summary>
+    <div class="dentro"><p>Entrato il 30 dicembre alle 16:49.</p><ul>
+      <li><b>Che cosa fa:</b> l'amministratore del cliente vede l'elenco dei colleghi, cambia il ruolo di uno, toglie l'accesso a uno.</li>
+      <li><b>I ruoli dal lato del cliente:</b> amministratore, analista, lettore. Il lettore legge i dossier ma non chiede indagini e non vede saldo né costi.</li>
+      <li><b>Manca:</b> la stessa pagina per chi gestisce la piattaforma, che arriva con la console (<a href="#blocco-6">blocco 6</a>).</li>
+      <li><b>Limite noto, raro:</b> se la piattaforma non risponde alla domanda «chi sta guardando?», i nomi già a schermo restano fino a 29 secondi prima che la pagina si copra.</li></ul></div>
+  </details>
+  <details class="blocco" id="blocco-2" data-s="fermi">
+    <summary><span class="num">2</span><span class="tit"><span class="nome">Inviti e «Nuovo cliente»</span><small>Chi gestisce crea un cliente e invita il primo amministratore.</small></span><span class="stato fermo"><svg aria-hidden="true"><use href="#i-fermo"/></svg>Fermo per una decisione</span><svg class="freccia" aria-hidden="true"><use href="#i-giu"/></svg></summary>
+    <div class="dentro"><p>Nessun codice scritto: aspetta la <a href="#decisione-1">decisione 1</a>. Sono 2 consegne, e ne tiene ferme altre 1 o 2 nella console.</p>
+      <p><b>La domanda:</b> quando una persona entra per la prima volta con un invito, chi garantisce che è proprio la persona invitata?</p><ul>
+      <li><b>Strada A:</b> l'informatica del cliente ci dà prima il codice dell'utenza di quella persona. Ogni invito passa da loro.</li>
+      <li><b>Strada B:</b> un amministratore già dentro conferma «è lei». Per il primo amministratore di un cliente nuovo: una telefonata, con un codice da dettare. Raccomandata, anche dal revisore indipendente.</li></ul>
+      <p><b>Che cosa tiene fermo:</b> le 2 consegne di questo blocco, e nella console (<a href="#blocco-6">blocco 6</a>) «Nuovo cliente» e la pagina «Persone» di chi gestisce.</p></div>
+  </details>
+  <details class="blocco" id="blocco-3" data-s="corso">
+    <summary><span class="num">3</span><span class="tit"><span class="nome">Guardiano e ripresa</span><small>Il Guardiano compra i dati dai fornitori e tiene il conto della spesa di ogni indagine contro un tetto. Un acquisto incerto si chiarisce prima di riprovare. Un'indagine interrotta riparte da dove era arrivata.</small></span><span class="stato quasi"><svg aria-hidden="true"><use href="#i-quasi"/></svg>Quasi</span><svg class="freccia" aria-hidden="true"><use href="#i-giu"/></svg></summary>
+    <div class="dentro"><ul>
+      <li><b>Entrati:</b> acquisti incerti (30 dicembre), ripresa a metà e conto della spesa del modello (31 dicembre).</li>
+      <li><b>All'ultimo giro di verifica stasera:</b> i prezzi esatti al millesimo di euro.</li>
+      <li><b>Poi:</b> il listino vero dei fornitori, e gli ordini lenti.</li></ul>
+      
+      <h4>Le regole, in parole piane</h4><ul>
+      <li>Un acquisto di dati rimasto senza risposta resta contato finché una persona non lo chiarisce. Mai comprare due volte lo stesso dato.</li>
+      <li>Ogni indagine ha un tetto di spesa per i dati, fra 100 e 500 euro. Raggiunto il tetto, la ricerca si ferma.</li>
+      <li>Se il tetto ferma una ricerca ma il materiale basta, il dossier si consegna lo stesso, segnato «con limiti».</li>
+      <li>Se il materiale non basta: nessun dossier, e il cliente riprende ciò che aveva speso per chiederlo.</li>
+      <li>Un'indagine interrotta riparte da dove era arrivata, senza ripagare ciò che aveva già comprato.</li></ul>
+      <h4>Le consegne</h4><ul class="consegne">
+      <li><time>30 dic, 19:48</time><div><b>Gli acquisti incerti.</b> Un difetto sul denaro trovato dal revisore leggendo il codice, misurato e chiuso prima dell'ingresso.</div></li>
+      <li><time>31 dic, 04:28</time><div><b>La ripresa a metà.</b></div></li>
+      <li><time>31 dic, 13:38</time><div><b>Il conto della spesa del modello, le ricerche sul web, le date.</b><ul><li>Otto difetti sul denaro trovati e chiusi prima dell'ingresso, due dal revisore.</li><li>26 difese tolte una per una, e ogni volta una prova è caduta, come deve.</li><li>1.331 prove già esistenti confrontate prima e dopo: nessuna peggiorata.</li></ul></div></li>
+      <li><time>Stasera, all'ultimo giro</time><div><b>I prezzi esatti.</b> I prezzi veri dei fornitori arrivano al millesimo di euro; prima il prodotto contava in centesimi interi. Ora mille acquisti da un millesimo fanno un euro esatto, senza arrotondamenti.<ul><li>Prima del codice: la regola letta da un lettore indipendente (23 osservazioni, sette su un conto che sarebbe uscito sbagliato) e dal revisore.</li><li>Verifica finita alle 21:47 senza difetti del prodotto: 62 prove alla cieca, 37 del verificatore, 15 dell'autore, 21 difese.</li><li>La modifica applicata a dati di prima: importi uguali cifra per cifra.</li><li>Poi una regola in più, decisa con il revisore in due minuti su un caso trovato dal verificatore: una ricompra rifiutata per il tetto segna il dossier «con limiti», ma da sola non chiude l'indagine.</li></ul></div></li></ul>
+      <h4>Che cosa manca</h4><ul>
+      <li>Il listino vero dei fornitori (22 voci: 16 con il prezzo letto dai listini, e di queste 2 smentite da una prova; 2 dedotte; 4 ancora ignote).</li>
+      <li>Gli ordini lenti, quelli a cui il fornitore risponde dopo ore.</li></ul>
+      <h4>Che cosa non è provato</h4><p>Nessun fornitore vero e nessun modello vero sono stati chiamati. Tutto è simulato, a spesa zero.</p>
+      <p class="glossa">«Prove alla cieca» vuol dire: prove scritte da chi non ha visto il codice.</p></div>
+  </details>
+  <details class="blocco" id="blocco-4" data-s="fatti">
+    <summary><span class="num">4</span><span class="tit"><span class="nome">Versioni</span><small>Aggiornare un dossier e avere una nuova versione. Annullare una richiesta. La storia di una società. Le differenze fra due versioni. La campanella degli avvisi.</small></span><span class="stato fatto"><svg aria-hidden="true"><use href="#i-fatto"/></svg>Fatto</span><svg class="freccia" aria-hidden="true"><use href="#i-giu"/></svg></summary>
+    <div class="dentro"><p>Cinque consegne, tutte entrate il 31 dicembre, l'ultima alle 22:03. Restano i ritocchi e la vista da telefono, in una consegna a parte. Qui <a href="#mock">il confronto con il mock</a>.</p>
+      <div class="foto">
+        <figure><button type="button" data-img="dossier.png"><img src="dossier.png" width="1280" height="720" alt="Il dossier di una società di prova: in alto la scelta della versione e il pulsante Aggiorna il dossier, sotto la fascia delle differenze e il giudizio di rischio."></button><figcaption>Il dossier di una società, con la riga della versione e "Aggiorna il dossier". Dati inventati. Nei dati di prova la rete è vuota: si riempie durante un'indagine.</figcaption></figure>
+        <figure><button type="button" data-img="avvisi.png"><img src="avvisi.png" width="1280" height="720" alt="La campanella degli avvisi aperta sopra il dossier di prova, con l'elenco degli avvisi e il comando Segna tutti come letti."></button><figcaption>La campanella degli avvisi, aperta. Dati inventati.</figcaption></figure>
+      </div>
+      <h4>Che cosa fa, in parole piane</h4><p>Un dossier consegnato si può aggiornare, e nasce la versione 2. Si possono confrontare due versioni. Ogni società ha la sua storia: chi ha chiesto che cosa, quando, com'è finita. Una richiesta in fila si può annullare, e ciò che era stato speso torna nel saldo. La campanella avvisa quando qualcosa cambia.</p>
+      <h4>Le cinque consegne, tutte del 31 dicembre</h4><ul class="consegne">
+      <li><time>06:01</time><div><b>Aggiornare e annullare, la parte che non si vede.</b></div></li>
+      <li><time>14:28</time><div><b>Storia, differenze e avvisi, la parte che non si vede.</b> 60 prove alla cieca su 60; 270 prove già esistenti rilanciate.</div></li>
+      <li><time>16:20</time><div><b>«Un rifiuto è definitivo».</b> Chiude anche un difetto che c'era: dopo un rifiuto, quel browser restava bloccato senza limite. 50 prove alla cieca su 50, 18 difese su 18.</div></li>
+      <li><time>18:33</time><div><b>Le pagine dei due comandi.</b><ul><li>Quattro difetti trovati dal vero. Il più serio: nella piattaforma vera «Aggiorna il dossier» non compariva, mentre 210 prove senza browser erano tutte verdi.</li><li>Due fermi del revisore, su casi riprodotti da lui. Una risposta arrivata in ritardo scriveva «non hai speso nulla» accanto a una richiesta registrata; poi il rovescio: portava alla ricevuta sbagliata. Nessun doppio addebito in nessuno dei due.</li><li>Altri sei casi della stessa famiglia trovati e chiusi.</li><li>Alla fine: 489 prove senza browser, 14 scene dal vero, 180 incroci, tutti verdi.</li></ul></div></li>
+      <li><time>22:03</time><div><b>Le pagine di lettura.</b><ul><li>Undici regole ambigue chiuse prima della verifica.</li><li>Otto difetti chiusi in verifica. Il più serio: in un browser vero la campanella non si apriva.</li><li>Due fermi del revisore, sui permessi: quando il ruolo di una persona scende mentre una pagina sta caricando, per cinque o sei secondi restava a schermo ciò che il ruolo di prima poteva leggere. Corretto in un punto solo, comune a tutte le pagine.</li><li>Alla fine: 898 prove senza browser, e prove dal vero con il ruolo cambiato davvero.</li></ul></div></li></ul>
+      <h4>Limiti noti, dichiarati</h4><ul>
+      <li>La vista da telefono: su uno schermo stretto la storia non si legge bene, il pannello degli avvisi esce dallo schermo, il comando di spesa è tagliato. Va rifatta prima di mostrarla su un telefono.</li>
+      <li>Con due schede aperte, quando una spende, il saldo nell'altra resta vecchio di uno fino alla pagina successiva. Non fa spendere due volte.</li>
+      <li>Con due schede, un vecchio «accesso scaduto» arrivato in ritardo può riportare alla pagina d'accesso chi ha un accesso buono.</li>
+      <li>Se si chiude e si riapre il browser mentre l'esito di una richiesta è incerto, il dubbio può durare fino a dodici ore; da un altro browser si lavora comunque.</li>
+      <li>Con la pagina di una pratica aperta il browser fa circa 86 letture al minuto alla piattaforma: da pesare per quante persone possono lavorare insieme e per i costi del cloud.</li></ul>
+      <h4>In lista per i ritocchi</h4><p>La vista da telefono; il saldo dell'altra scheda; negli avvisi l'ora è detta due volte.</p>
+      <p class="glossa">«Prove alla cieca» vuol dire: prove scritte da chi non ha visto il codice. «Dal vero» vuol dire: in un browser vero, con la piattaforma vera accesa, e dati inventati.</p></div>
+  </details>
+  <details class="blocco" id="blocco-5" data-s="corso">
+    <summary><span class="num">5</span><span class="tit"><span class="nome">Parere legale</span><small>Chiedere un parere, assegnarlo, prenderlo in carico, allegarlo, leggerlo, chiuderlo. Si paga una volta.</small></span><span class="stato spento"><svg aria-hidden="true"><use href="#i-spento"/></svg>Costruito, spento</span><svg class="freccia" aria-hidden="true"><use href="#i-giu"/></svg></summary>
+    <div class="dentro"><p>La parte che non si vede è costruita ed è nel prodotto, ma la funzione è spenta per tutti i clienti: nessuno la vede.</p>
+      <h4>Entrato in due consegne</h4><ul class="consegne"><li><time>30 dic, 21:59</time><div>Chiedere e assegnare.</div></li><li><time>31 dic, 01:32</time><div>Prendere in carico, allegare, chiudere.</div></li></ul>
+      <h4>Per accenderlo mancano</h4><ul><li>le pagine;</li><li>il caso di un parere su un dossier che ha due versioni;</li><li>il gesto di chi gestisce;</li><li>due scelte di prodotto: le parole dei tre esiti, e che cosa succede al credito quando un parere pagato non arriva.</li></ul></div>
+  </details>
+  <details class="blocco" id="blocco-6" data-s="aprire">
+    <summary><span class="num">6</span><span class="tit"><span class="nome">Console e pagine dell'amministratore</span><small>Chi gestisce la piattaforma lavora da una console. L'amministratore del cliente vede movimenti, colleghi, avvisi.</small></span><span class="stato aprire"><svg aria-hidden="true"><use href="#i-aprire"/></svg>Da aprire</span><svg class="freccia" aria-hidden="true"><use href="#i-giu"/></svg></summary>
+    <div class="dentro"><p>4 o 5 consegne. Viene dopo i blocchi 1 e 2.</p><ul><li>Chi gestisce la piattaforma lavora da una console: fra le altre cose i clienti, le persone, le ricariche del saldo, gli acquisti da chiarire.</li><li>L'amministratore del cliente vede movimenti, colleghi, avvisi.</li><li>Una o due consegne aspettano la <a href="#decisione-1">decisione 1</a>.</li></ul></div>
+  </details>
+  <details class="blocco" id="blocco-7" data-s="aprire">
+    <summary><span class="num">7</span><span class="tit"><span class="nome">Continuità</span><small>Un'indagine sana non resta mai ferma. Quante indagini possono girare insieme.</small></span><span class="stato aprire"><svg aria-hidden="true"><use href="#i-aprire"/></svg>Da aprire</span><svg class="freccia" aria-hidden="true"><use href="#i-giu"/></svg></summary>
+    <div class="dentro"><p>1 o 2 consegne.</p><p>Le prove che spengono i programmi a metà si fanno solo con l'assenso del revisore.</p></div>
+  </details>
+  <details class="blocco" id="blocco-8" data-s="aprire">
+    <summary><span class="num">8</span><span class="tit"><span class="nome">Chiusura</span><small>Il percorso intero rifatto da capo, con i sei ruoli, e un giro guidato.</small></span><span class="stato aprire"><svg aria-hidden="true"><use href="#i-aprire"/></svg>Da aprire</span><svg class="freccia" aria-hidden="true"><use href="#i-giu"/></svg></summary>
+    <div class="dentro"><p>2 consegne, alla fine.</p><p>Il percorso intero rifatto da capo su una copia nuova, con i sei ruoli (tre di chi vende, tre del cliente), un giro guidato, e il caso decisivo.</p></div>
+  </details>
+  </div>
+
+  <h3 class="sottotit">Da sapere sulla tappa A</h3>
+  <details class="piccola"><summary><span class="tit">Che cosa la dimostrazione in locale non prova ancora</span><svg class="freccia" aria-hidden="true"><use href="#i-giu"/></svg></summary>
+    <div class="dentro"><ul><li>il giudizio dell'analista vero (in locale lo scrive un copione, sempre uguale);</li><li>le fonti e i fornitori veri;</li><li>il funzionamento online;</li><li>la vista da telefono.</li></ul></div></details>
+</section>
+
+<section id="consegne">
+  <h2>Le undici consegne</h2>
+  <p class="intro">Tre consegne il 30 dicembre, otto il 31. In media una ogni due ore e 54 minuti.</p>
+  <div class="tempo" role="group" aria-label="Linea del tempo delle undici consegne, per blocco">
+    <div class="assi"><b></b><div><span style="left:0;margin-left:-11px">30 dic, 14:13</span><span style="left:30.7%;margin-left:6px">31 dicembre</span><span style="right:0;margin-right:-11px">22:03</span></div></div>
+    <div class="corsia"><span>1 · Persone</span><div class="pista"><a href="#blocco-1" style="left:8.2%" title="30 dic, 16:49 · Colleghi, ruoli, accesso tolto">1</a></div></div>
+    <div class="corsia"><span>3 · Guardiano</span><div class="pista"><a href="#blocco-3" style="left:17.5%" title="30 dic, 19:48 · Gli acquisti incerti">2</a><a href="#blocco-3" style="left:44.8%" title="31 dic, 04:28 · La ripresa a metà di un'indagine interrotta">5</a><a href="#blocco-3" style="left:73.6%" title="31 dic, 13:38 · Il conto della spesa del modello, le ricerche sul web, le date dei dati, «con limiti»">7</a></div></div>
+    <div class="corsia"><span>4 · Versioni</span><div class="pista"><a href="#blocco-4" style="left:49.6%" title="31 dic, 06:01 · Aggiornare un dossier e annullare una richiesta: la parte che non si vede">6</a><a href="#blocco-4" style="left:76.2%" title="31 dic, 14:28 · Storia, differenze e avvisi: la parte che non si vede">8</a><a href="#blocco-4" style="left:82%" title="31 dic, 16:20 · «Un rifiuto è definitivo»">9</a><a href="#blocco-4" style="left:89%" title="31 dic, 18:33 · Le pagine dei due comandi">10</a><a href="#blocco-4" style="left:100%" title="31 dic, 22:03 · Le pagine di lettura">11</a></div></div>
+    <div class="corsia"><span>5 · Parere legale</span><div class="pista"><a href="#blocco-5" style="left:24.4%" title="30 dic, 21:59 · Chiedere e assegnare un parere (a funzione spenta)">3</a><a href="#blocco-5" style="left:35.5%" title="31 dic, 01:32 · Prendere in carico, allegare, chiudere (a funzione spenta)">4</a></div></div>
+  </div>
+  <details class="piccola" style="margin-top:18px"><summary><span class="tit">Che cosa è entrato, una per una</span><svg class="freccia" aria-hidden="true"><use href="#i-giu"/></svg></summary>
+    <div class="dentro">
+    <p><b>Prima.</b> 30 dicembre, 05:41: chiusa la dimostrazione ridotta in locale, undici percorsi fatti dall'inizio alla fine. 30 dicembre, 14:13: riparte il lavoro sugli otto blocchi.</p>
+    <ul class="consegne">
+      <li><time>1 · 30 dic, 16:49</time><div><a href="#blocco-1">Persone</a>. Colleghi, ruoli, accesso tolto. Circa due ore e mezza dal via.</div></li>
+      <li><time>2 · 30 dic, 19:48</time><div><a href="#blocco-3">Guardiano</a>. Gli acquisti incerti.</div></li>
+      <li><time>3 · 30 dic, 21:59</time><div><a href="#blocco-5">Parere legale</a>. Chiedere e assegnare un parere (a funzione spenta).</div></li>
+      <li><time>4 · 31 dic, 01:32</time><div><a href="#blocco-5">Parere legale</a>. Prendere in carico, allegare, chiudere (a funzione spenta).</div></li>
+      <li><time>5 · 31 dic, 04:28</time><div><a href="#blocco-3">Guardiano</a>. La ripresa a metà di un'indagine interrotta.</div></li>
+      <li><time>6 · 31 dic, 06:01</time><div><a href="#blocco-4">Versioni</a>. Aggiornare un dossier e annullare una richiesta: la parte che non si vede.</div></li>
+      <li><time>7 · 31 dic, 13:38</time><div><a href="#blocco-3">Guardiano</a>. Il conto della spesa del modello, le ricerche sul web, le date dei dati, «con limiti».</div></li>
+      <li><time>8 · 31 dic, 14:28</time><div><a href="#blocco-4">Versioni</a>. Storia, differenze e avvisi: la parte che non si vede.</div></li>
+      <li><time>9 · 31 dic, 16:20</time><div><a href="#blocco-4">Versioni</a>. «Un rifiuto è definitivo»: una richiesta rifiutata non può più essere registrata da una copia arrivata in ritardo.</div></li>
+      <li><time>10 · 31 dic, 18:33</time><div><a href="#blocco-4">Versioni</a>. Le pagine dei due comandi: «Aggiorna il dossier» e «Annulla la richiesta».</div></li>
+      <li><time>11 · 31 dic, 22:03</time><div><a href="#blocco-4">Versioni</a>. Le pagine di lettura: storia, differenze fra versioni, campanella degli avvisi.</div></li>
+    </ul></div></details>
+</section>
+
+<section id="mock">
+  <h2>Rispetto al mock</h2>
+  <p class="intro">Vale per le pagine entrate oggi, quelle del blocco «Versioni».</p>
+  <div class="colonne">
+    <div class="colonna fatto"><h3>Uguale nello spirito</h3><ul><li>la riga della versione in testa al dossier</li><li>«Aggiorna il dossier»</li><li>la fascia delle differenze</li><li>la storia</li><li>la campanella</li></ul></div>
+    <div class="colonna fermo"><h3>Meno del mock, per ora</h3><ul><li>i «fatti nuovi» e la sintesi riscritta nella pagina delle differenze (<a href="#decisione-3">decisione 3</a>)</li><li>le aree invariate elencate per nome</li><li>la fonte che apre il punto esatto del rapporto</li><li>parere e monitoraggio aggiunti alla conferma di una richiesta</li><li>l'ora di consegna promessa</li><li>la pagina «Notifiche» con i filtri e la posta</li><li>il parere sulla versione, finché non ci sono le sue pagine</li><li>la vista da telefono: oggi la storia e gli avvisi non si leggono bene su uno schermo stretto</li></ul></div>
+    <div class="colonna spento"><h3>Più del mock</h3><ul><li>il confronto di persone, aziende e indirizzi delle fonti fra due versioni</li><li>quando un confronto non è certo, la pagina lo dice («non confrontabili con certezza») invece di tacere</li><li>chi ha annullato una richiesta, e che cosa è tornato nel saldo</li><li>quando l'esito di una richiesta non è certo, la pagina dice «da verificare» e non lascia spendere due volte</li></ul></div>
+  </div>
+  <div class="diverso"><h3>Diverso dal mock, per una ragione</h3>
+    <div class="scambio">
+      <div><small>Nel mock, accanto a una persona che c'era nella versione precedente, si leggeva</small>«non compare più»</div>
+      <div><small>Ora si legge</small>«Nell'elenco delle persone e delle aziende, il codice identificativo risulta solo nella versione 1.»</div>
+    </div>
+    <p class="perche">Con i dati veri quella frase può essere falsa: la stessa persona può esserci ancora, scritta in un altro modo.</p>
+  </div>
+</section>
+
+<section id="passi">
+  <h2>I prossimi passi</h2>
+  <ol class="passi">
+    <li><div><b>Stanotte:</b> entrano i prezzi esatti, se l'ultimo giro è verde.</div></li>
+    <li><div><b>Subito dopo:</b> il giro di tutte le prove del prodotto, entro le 10:15 del 1° gennaio. Si fa ogni quattro o cinque consegne, per vedere che nulla di vecchio si sia rotto.</div></li>
+    <li><div><b>Poi, nell'ordine:</b> il listino vero; gli ordini lenti; la console e le pagine dell'amministratore; la continuità; i ritocchi e la vista da telefono; la chiusura.</div></li>
+    <li><div><b>Gli inviti,</b> appena arriva la <a href="#decisione-1">decisione 1</a>.</div></li>
+  </ol>
+</section>
+
+<section id="decisioni">
+  <h2>Che cosa aspetta una decisione</h2>
+  <details class="urgente" id="decisione-1"><summary><span class="num">1</span><span class="tit"><span class="nome">Inviti: chi garantisce che chi entra con un invito è la persona invitata?</span><small>È la più urgente: tiene ferme 3 o 4 consegne.</small></span><svg class="freccia" aria-hidden="true"><use href="#i-giu"/></svg></summary>
+    <div class="dentro"><p><b>Strada A:</b> l'informatica del cliente ci dà prima il codice dell'utenza.</p><p><b>Strada B:</b> un amministratore conferma «è lei»; per il primo amministratore, una telefonata con un codice.</p><p>Raccomandata la B.</p><p>Chiesta il 30 dicembre alle 14:20. Vedi il <a href="#blocco-2">blocco 2</a>.</p></div></details>
+  <details id="decisione-2"><summary><span class="num">2</span><span class="tit"><span class="nome">Che cosa dice il rapporto quando un nostro limite gli ha tolto qualcosa?</span><small>Non blocca il lavoro.</small></span><svg class="freccia" aria-hidden="true"><use href="#i-giu"/></svg></summary>
+    <div class="dentro"><p>Oggi «Consegnato con limiti» si legge solo nel menu della società, non nel PDF.</p><p><b>Proposta:</b> una riga in copertina del PDF, e un avviso accanto alle aree nella pagina delle differenze.</p><p>La regola di partenza è che ciò che l'indagine non ha fatto resta una nota interna. Ma se un nostro tetto di spesa ha accorciato il rapporto, il cliente oggi non lo legge nel PDF. E nella pagina delle differenze la valutazione di un'area può cambiare solo perché mancava del materiale, non perché sono cambiati i fatti.</p></div></details>
+  <details id="decisione-3"><summary><span class="num">3</span><span class="tit"><span class="nome">La pagina delle differenze senza i «fatti nuovi»</span><small>Nel mock erano il cuore della fascia.</small></span><svg class="freccia" aria-hidden="true"><use href="#i-giu"/></svg></summary>
+    <div class="dentro"><p>Con i dati di oggi nessun fatto ha un'identità che regga fra due indagini.</p><p><b>Proposta vicina, da misurare su due rapporti veri:</b> per ogni sezione, quanti indirizzi nuovi cita.</p><p><b>Quello che c'è oggi al posto dei «fatti nuovi»:</b> il giudizio che cambia, le aree che cambiano, le persone e le aziende a confronto, gli indirizzi delle fonti presenti in una versione sola.</p></div></details>
+  <details id="decisione-4"><summary><span class="num">4</span><span class="tit"><span class="nome">Sui prezzi dei dati</span></span><svg class="freccia" aria-hidden="true"><use href="#i-giu"/></svg></summary>
+    <div class="dentro"><ul><li>quanto vale un credito dei fornitori a crediti;</li><li>se crediti e ricerche sul web entrano nel tetto di spesa;</li><li>tetto al netto o con IVA.</li></ul><p>Nata oggi, con i prezzi. I fornitori «a crediti» non hanno un prezzo in euro per ogni dato.</p></div></details>
+  <details id="decisione-5"><summary><span class="num">5</span><span class="tit"><span class="nome">La prova con modello e fornitori veri</span></span><svg class="freccia" aria-hidden="true"><use href="#i-giu"/></svg></summary>
+    <div class="dentro"><p>È una spesa. È la <a href="#tappa-c">tappa C</a>. Serve a tre cose:</p><ul><li>tarare il tetto di spesa;</li><li>sapere che data dichiarano i fornitori;</li><li>contare quante aziende si riconoscono fra due versioni.</li></ul></div></details>
+</section>
+
+<section class="dopo" aria-label="Le tappe dopo">
+  <div id="tappa-b"><span class="stato aprire"><svg aria-hidden="true"><use href="#i-aprire"/></svg>Da aprire</span><h2>Tappa B · Online</h2><p>La piattaforma su cloud, con l'accesso aziendale Microsoft, sul dominio di chi vende. Aspetta due cose che non dipendono dal lavoro di costruzione:</p><ul><li>un'utenza tecnica dedicata nell'ambiente cloud;</li><li>il dominio.</li></ul></div>
+  <div id="tappa-c"><span class="stato aprire"><svg aria-hidden="true"><use href="#i-aprire"/></svg>Dopo</span><h2>Tappa C · Con dati veri</h2><p>Una prova con il modello di intelligenza artificiale vero e con i fornitori di dati veri. È una spesa: aspetta una decisione.</p></div>
+</section>
+
+<section id="metodo">
+  <details class="piccola"><summary><span class="tit">Come lavoriamo</span><svg class="freccia" aria-hidden="true"><use href="#i-giu"/></svg></summary>
+    <div class="dentro"><p>Una squadra di agenti di intelligenza artificiale, con ruoli separati:</p><ul><li>chi scrive il codice;</li><li>chi scrive le prove senza vedere il codice;</li><li>chi verifica dal vero, in un browser, senza aver scritto né l'uno né le altre;</li><li>un revisore indipendente che cerca il caso che smentisce il risultato.</li></ul><p>Un pezzo entra nel prodotto solo dopo tutti e quattro.</p><p><b>Un fatto di oggi:</b> sulle ultime due consegne il revisore ha fermato l'ingresso quattro volte, ogni volta su un caso vero riprodotto da lui. Tutti corretti prima di entrare. Nessuno toccava il denaro dei clienti.</p>
+    <h4>L'ordine per ogni pezzo delicato</h4><ol style="padding-left:1.2em">
+      <li>Prima una tabella dei casi; poi le regole in una pagina; poi un lettore indipendente che cerca i punti deboli; poi il revisore; solo allora il codice. In parallelo, qualcuno scrive le prove senza vedere il codice.</li>
+      <li>Poi un verificatore diverso, che fissa i suoi casi prima di aprire il codice, prova dal vero, e toglie le difese una per una per vedere se una prova se ne accorge.</li>
+      <li>Poi il parere del revisore, che cerca da solo un caso che smentisca il risultato. Solo dopo il pezzo entra.</li></ol>
+    <p>Ogni sei ore un osservatore esterno, che non ha partecipato al lavoro, misura se la complessità sta crescendo e dà al più tre consigli per toglierne.</p>
+    <h4>Che cosa ha funzionato oggi</h4><p>Sui prezzi, con le regole lette prima del codice, la verifica non ha trovato difetti del prodotto.</p>
+    <h4>Che cosa non va ancora bene</h4><p>Sulle pagine i difetti si trovano ancora in verifica, dopo il codice. E il computer delle prove è il collo di bottiglia: una verifica alla volta, e spesso deve aspettare la memoria.</p>
+    <h4>Quanto è costato</h4><p>In questa tappa il prodotto non ha speso nulla: nessun cloud, nessun modello vero chiamato dal prodotto, nessun fornitore vero.</p></div></details>
+</section>
+
+<footer>Rapporto interno · aggiornato al 31 dicembre 2026, ore 22:30 · dati di prova inventati · nessuna persona o società reale.</footer>
+</main>
+
+<dialog id="lente" aria-label="Schermata ingrandita"><button type="button" class="tasto">Chiudi</button><img src="dossier.png" alt=""></dialog>
+
+<script>
+(function(){
+  var tutte=[].slice.call(document.querySelectorAll('details')), tasto=document.getElementById('tutto');
+  var filtri=[].slice.call(document.querySelectorAll('.filtri button'));
+  function scrivi(){tasto.textContent=tutte.every(function(d){return d.open})?'Chiudi tutto':'Apri tutto'}
+  function filtra(f){
+    filtri.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.f===f))});
+    document.querySelectorAll('.blocco').forEach(function(d){d.hidden=!(f==='tutti'||d.dataset.s===f)});
+  }
+  tasto.addEventListener('click',function(){
+    var apri=!tutte.every(function(d){return d.open});
+    if(apri)filtra('tutti');
+    tutte.forEach(function(d){d.open=apri}); scrivi();
+  });
+  tutte.forEach(function(d){d.addEventListener('toggle',scrivi)});
+  filtri.forEach(function(b){b.addEventListener('click',function(){filtra(b.dataset.f)})});
+  function vai(h,subito){
+    var e=h.length>1&&document.getElementById(h.slice(1));
+    if(!e)return;
+    if(e.hidden)filtra('tutti');
+    if(e.tagName==='DETAILS')e.open=true;
+    e.scrollIntoView({behavior:subito?'instant':'auto'});
+  }
+  document.addEventListener('click',function(ev){
+    var a=ev.target.closest&&ev.target.closest('a[href^="#"]');
+    if(a)setTimeout(function(){vai(a.getAttribute('href'))},0);
+  });
+  if(location.hash)addEventListener('load',function(){vai(location.hash,true)});
+  var prima=[];
+  addEventListener('beforeprint',function(){filtra('tutti'); prima=tutte.map(function(d){return d.open}); tutte.forEach(function(d){d.open=true})});
+  addEventListener('afterprint',function(){tutte.forEach(function(d,i){d.open=prima[i]})});
+  var lente=document.getElementById('lente'), img=lente.querySelector('img');
+  document.querySelectorAll('[data-img]').forEach(function(b){b.addEventListener('click',function(){
+    img.src=b.dataset.img; img.alt=b.querySelector('img').alt; lente.showModal();
+  })});
+  lente.addEventListener('click',function(){lente.close()});
+})();
+</script>
+</body>
+</html>
