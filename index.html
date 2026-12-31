@@ -146,14 +146,52 @@ h4{margin:0; font-size:16px; font-weight:600}
 .corsia{border-top:1px solid var(--linea); height:46px; font-size:15.5px}
 .corsia:last-of-type{border-bottom:1px solid var(--linea)}
 .pista{position:relative; height:100%; margin:0 16px}
-.pista::before{content:""; position:absolute; left:30.7%; top:0; bottom:0; border-left:1px dashed var(--linea2)}
+.pista::before{content:""; position:absolute; left:30%; top:0; bottom:0; border-left:1px dashed var(--linea2)}
 .pista a{position:absolute; top:50%; width:28px; height:28px; margin:-14px 0 0 -14px; border-radius:50%; background:var(--verde); color:var(--su); display:grid; place-items:center; font-size:14px; font-weight:600; text-decoration:none; box-shadow:0 0 0 2px var(--fondo)}
 .pista a:hover{filter:brightness(1.12)}
 .passi{list-style:none; counter-reset:p; margin-top:20px}
 .passi li{counter-increment:p; display:grid; grid-template-columns:34px 1fr; padding:12px 0; border-top:1px solid var(--linea)}
 .passi li::before{content:counter(p); font-weight:650; font-size:19px; line-height:1.4; color:var(--verde)}
 
+/* giornate e ore */
+@media (min-width:1060px){.barra .largo{gap:17px} .barra a,.barra b{white-space:nowrap}}
+.testag,.giorno summary{display:grid; grid-template-columns:76px 316px 1fr 62px 18px; gap:18px; align-items:center}
+.testag{padding:0 21px; margin-top:24px; font-size:13.5px; color:var(--testo2)}
+.scala{display:flex; justify-content:space-between}
+.giorno{margin-top:8px} .testag+.giorno{margin-top:4px}
+.giorno summary{padding:12px 20px}
+.quando{font-size:18px; line-height:1.25} .quando small{display:block; font-size:14px; font-weight:400; color:var(--testo2)}
+.ventiquattro{display:grid; grid-template-columns:repeat(24,1fr); gap:2px; height:24px}
+.ventiquattro i,.legenda i{display:block; border-radius:2px; box-shadow:inset 0 0 0 1px var(--linea2)}
+i.si{background:var(--verde); box-shadow:none!important}
+i.fe{background:repeating-linear-gradient(135deg,var(--ambra) 0 3px,var(--ambra-t) 3px 6px); box-shadow:inset 0 0 0 1px var(--ambra)!important}
+.ventiquattro i.fu{box-shadow:none; border-bottom:1px dotted var(--linea2); border-radius:0}
+.legenda i{width:14px; height:18px}
+.frase{font-weight:400; font-size:15.5px; line-height:1.4}
+.entrato{display:block; font-weight:600; font-size:14.5px; margin-top:2px; color:var(--verde)} .entrato.no{color:var(--testo2); font-weight:400}
+.entrato svg{width:12px; height:12px; margin-right:5px; vertical-align:-1px}
+.tot{font-size:19px; text-align:right; white-space:nowrap} .tot small{font-size:14px; font-weight:400}
+.giorno .dentro{padding-left:114px; font-size:16px}
+.liv{display:inline-block; border:1px solid var(--linea2); border-radius:4px; padding:0 6px; font-size:12.5px; line-height:18px; font-weight:400; color:var(--testo2); white-space:nowrap}
+.divisa{display:flex; gap:2px; height:44px; margin-top:14px}
+.divisa span{display:grid; place-items:center; min-width:0; color:var(--su); background:var(--c); font-size:15px; font-weight:600}
+.divisa span:first-child{border-radius:6px 0 0 6px} .divisa span:last-child{border-radius:0 6px 6px 0}
+.a1{--c:var(--verde)} .a2{--c:var(--blu)} .a3{--c:var(--viola)} .a4{--c:var(--grigio)} .a5{--c:var(--ambra)}
+.voci{list-style:none; display:grid; grid-template-columns:repeat(5,1fr); gap:20px; margin-top:14px}
+.voci li{border-top:3px solid var(--c); padding-top:8px; font-size:15px; line-height:1.4; color:var(--testo2)}
+.voci b{display:block; font-size:16px; color:var(--testo)} .voci strong{display:block; font-size:24px; line-height:1.25; color:var(--testo)}
+.due{display:grid; grid-template-columns:1fr 1fr; gap:34px; margin-top:36px}
+.due ul{padding-left:1.1em; margin-top:8px} .due li{font-size:16px; line-height:1.5; margin-top:9px}
+
 @media (max-width:760px){
+  .testag{display:none}
+  .giorno summary{grid-template-columns:1fr auto 18px; gap:8px 12px; padding:13px 14px}
+  .giorno .quando{order:1} .giorno .quando small{display:inline; margin-left:6px} .giorno .tot{order:2} .giorno .freccia{order:3}
+  .giorno .ventiquattro{order:4; grid-column:1/-1} .giorno .frase{order:5; grid-column:1/-1}
+  .giorno .dentro{padding:0 14px 16px}
+  .voci,.due{grid-template-columns:1fr; gap:14px} .due{gap:26px}
+  .voci li{border-top:0; border-left:5px solid var(--c); padding:0 0 0 12px}
+  .divisa span{font-size:13px} .divisa .a4{font-size:0}
   .testa{display:flex; flex-direction:column} .testa .nota{order:2}
   .strada p{display:none} .strada a{padding:9px 14px} .strada b{margin:1px 0 0; font-size:18px}
   .consegne>li{grid-template-columns:1fr}
@@ -195,7 +233,7 @@ h4{margin:0; font-size:16px; font-weight:600}
 
 <nav class="barra" aria-label="Sezioni"><div class="largo">
   <b>Dove siamo</b>
-  <a href="#tappa-a">Gli otto blocchi</a><a href="#consegne">Consegne</a><a href="#mock">Rispetto al mock</a><a href="#passi">Prossimi passi</a><a href="#decisioni">Decisioni</a><a href="#tappa-b">Le tappe dopo</a>
+  <a href="#giorni">Giorno per giorno</a><a href="#ore">Le ore</a><a href="#tappa-a">Gli otto blocchi</a><a href="#consegne">Consegne</a><a href="#mock">Rispetto al mock</a><a href="#passi">Prossimi passi</a><a href="#decisioni">Decisioni</a><a href="#tappa-b">Le tappe dopo</a>
   <button class="tasto" id="tutto" type="button">Apri tutto</button>
 </div></nav>
 
@@ -204,17 +242,77 @@ h4{margin:0; font-size:16px; font-weight:600}
   <h1>Il mock che abbiamo disegnato sta diventando un prodotto vero.</h1>
   <p class="sotto">Oggi si percorre dall'inizio alla fine su un computer, con dati inventati. Non è ancora online.</p>
   <div class="numeri">
-    <div><strong>11</strong><span>consegne entrate nel prodotto in 32 ore</span><small>dalle 14:13 del 30 dicembre alle 22:03 del 31</small></div>
-    <div><strong>13–15</strong><span>consegne che restano per chiudere la prima tappa</span></div>
+    <div><strong>12</strong><span>consegne entrate nel prodotto in 33 ore</span><small>dalle 14:13 del 30 dicembre alle 22:52 del 31</small></div>
+    <div><strong>12–14</strong><span>consegne che restano per chiudere la prima tappa</span></div>
     <div><strong class="data">3–4 gennaio</strong><span>la stima per chiudere la prima tappa</span><small>Nel caso sfavorevole, il 9.</small></div>
   </div>
-  <p class="nota">Una consegna è un pezzo di prodotto finito, provato da chi non l'ha scritto e approvato da un revisore indipendente.</p>
+  <p class="nota">Una consegna è un pezzo di prodotto finito, provato da chi non l'ha scritto e approvato da un revisore indipendente. Dal via del 23 dicembre: <a href="#giorni">173 ore attive in nove giornate</a>.</p>
   <nav class="strada" aria-label="La strada, in tre tappe">
     <a class="ora" href="#tappa-a"><span class="riga">Tappa A <span class="stato quasi"><svg aria-hidden="true"><use href="#i-quasi"/></svg>In corso</span></span><b>Funziona in locale</b><p>Tutto ciò che si può costruire e provare su un computer.</p></a>
     <a href="#tappa-b"><span class="riga">Tappa B <span class="stato aprire"><svg aria-hidden="true"><use href="#i-aprire"/></svg>Da aprire</span></span><b>Online</b><p>La piattaforma su cloud.</p></a>
     <a href="#tappa-c"><span class="riga">Tappa C <span class="stato aprire"><svg aria-hidden="true"><use href="#i-aprire"/></svg>Dopo</span></span><b>Con dati veri</b><p>Una prova con modello e fornitori veri.</p></a>
   </nav>
 </header>
+
+<section id="giorni">
+  <h2>Giorno per giorno</h2>
+  <p class="intro">Dal via del 23 dicembre alle 23 del 31: <b>173 ore attive su 202</b> <span class="liv">misurato</span>. La squadra di agenti lavora giorno e notte. Un'ora è attiva se c'è almeno un salvataggio del lavoro o una scelta annotata. Apri un giorno per il dettaglio.</p>
+  <ul class="legenda"><li><i class="si"></i>ora attiva: <b>173</b></li><li><i class="fe"></i>fermi per errore nostro: <b>14</b></li><li><i></i>nessun segno: <b>15</b></li></ul>
+  <div class="testag" aria-hidden="true"><span></span><span class="scala"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></span><span></span><span></span><span></span></div>
+  <details class="giorno" id="giorno-23"><summary><span class="quando">23 dic<small>mercoledì</small></span><span class="ventiquattro" role="img" aria-label="11 ore attive"><i class="fu"></i><i class="fu"></i><i class="fu"></i><i class="fu"></i><i class="fu"></i><i class="fu"></i><i class="fu"></i><i class="fu"></i><i class="fu"></i><i class="fu"></i><i class="fu"></i><i class="fu"></i><i class="fu"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i></span><span class="frase">Il via, alle 13:38. Il progetto, poi le fondamenta: base di dati, ruoli, saldo.<span class="entrato"><svg aria-hidden="true"><use href="#i-fatto"/></svg>Entrato: il progetto</span></span><span class="tot">11 <small>ore</small></span><svg class="freccia" aria-hidden="true"><use href="#i-giu"/></svg></summary>
+    <div class="dentro"><h4>Che cosa si è fatto</h4><ul><li>Scritto il progetto: come la piattaforma chiede un'indagine, ne segue gli eventi e riceve il rapporto.</li><li>Costruite le fondamenta: i dati separati per cliente, i ruoli, il saldo, la fila delle richieste.</li><li>Cominciata la parte che fa partire le indagini e compra i dati.</li></ul><h4>Che cosa è entrato</h4><ul><li>Il progetto, chiuso alle 15:02.</li></ul><h4>Che cosa ha tenuto fermi</h4><ul><li>Dalle 17:47 il revisore non risponde più. Ce ne accorgiamo solo alle 22:17.</li><li>Quattro ore non previste su prove vecchie che cadevano a caso.</li></ul><h4>Dove sono andate le ore</h4><p>Scrivere il prodotto 4,9; scrivere le prove 1,4; verificare 0,5; preparare le regole 1; attese 2,5. <span class="liv">stima, da un resoconto</span></p><p class="glossa">20 salvataggi, 14 scelte annotate <span class="liv">misurato</span></p></div></details>
+  <details class="giorno" id="giorno-24"><summary><span class="quando">24 dic<small>giovedì</small></span><span class="ventiquattro" role="img" aria-label="23 ore attive, 1 senza segni"><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i></span><span class="frase">Il primo giro completo, fino al PDF. Poi si scopre un doppio pagamento.<span class="entrato no">Entrato: niente</span></span><span class="tot">23 <small>ore</small></span><svg class="freccia" aria-hidden="true"><use href="#i-giu"/></svg></summary>
+    <div class="dentro"><h4>Che cosa si è fatto</h4><ul><li>Alle 04:43 esiste il primo giro completo, con gli eventi in diretta e il PDF.</li><li>Più giri di correzione, di notte e di giorno: ogni rilettura trova altri casi.</li><li>Alle 14:39 una prova conferma un difetto serio: lo stesso documento poteva essere pagato due volte. Si corregge subito.</li></ul><h4>Che cosa è entrato</h4><ul><li>Niente: tutto è ancora in correzione.</li></ul><h4>Che cosa ha tenuto fermi</h4><ul><li>Un pezzo resta fermo dalle 02:34 alle 14:20: aspetta una decisione dello sponsor. Il resto va avanti.</li><li>Il revisore torna alle 14:23.</li></ul><h4>Dove sono andate le ore</h4><p>Scrivere il prodotto 22,1; verificare 1,3; preparare le regole 0,4; attese 0,2. <span class="liv">stima, da un resoconto</span></p><p class="glossa">100 salvataggi, 28 scelte annotate <span class="liv">misurato</span></p></div></details>
+  <details class="giorno" id="giorno-25"><summary><span class="quando">25 dic<small>venerdì</small></span><span class="ventiquattro" role="img" aria-label="24 ore attive"><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i></span><span class="frase">Il collaudo passa alle 03:00, ma una prova in più trova difetti veri. Invece di unire, si corregge.<span class="entrato no">Entrato: niente</span></span><span class="tot">24 <small>ore</small></span><svg class="freccia" aria-hidden="true"><use href="#i-giu"/></svg></summary>
+    <div class="dentro"><h4>Che cosa si è fatto</h4><ul><li>Alle 03:00 la parte centrale passa il collaudo.</li><li>Alle 03:06 una riprova conferma 33 casi su 33 in cui il sistema agiva con un permesso già scaduto. L'ingresso si sospende.</li><li>Alle 05:45 si conferma un altro difetto: un'indagine sana poteva essere fermata. Diventa il lavoro più grosso.</li></ul><h4>Che cosa è entrato</h4><ul><li>Niente, per scelta: prima si chiudono i difetti.</li></ul><h4>Che cosa ha tenuto fermi</h4><ul><li>Due agenti fermi in silenzio, di mattina presto. Chiusi e sostituiti.</li></ul><h4>Dove sono andate le ore</h4><p>Scrivere il prodotto 7,3; scrivere le prove 7,9; verificare 6,6; preparare le regole 1; attese 1,1. <span class="liv">stima, da un resoconto</span></p><p class="glossa">341 salvataggi, 59 scelte annotate <span class="liv">misurato</span></p></div></details>
+  <details class="giorno" id="giorno-26"><summary><span class="quando">26 dic<small>sabato</small></span><span class="ventiquattro" role="img" aria-label="19 ore attive, 5 senza segni"><i class="si"></i><i class="si"></i><i></i><i></i><i></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i></i><i class="si"></i><i class="si"></i><i class="si"></i><i></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i></span><span class="frase">Ancora correzioni, con molte prove. La sera si decide di semplificare il metodo.<span class="entrato no">Entrato: niente</span></span><span class="tot">19 <small>ore</small></span><svg class="freccia" aria-hidden="true"><use href="#i-giu"/></svg></summary>
+    <div class="dentro"><h4>Che cosa si è fatto</h4><ul><li>Scritte e misurate le prove su come si ferma un'indagine e su come riparte.</li><li>Trovato un altro difetto vero: spegnendo un programma, un'indagine poteva restare accesa.</li><li>La sera, quattro regole contro l'eccesso di zelo: il controllo completo solo sul prodotto, non sugli strumenti.</li></ul><h4>Che cosa è entrato</h4><ul><li>Niente.</li></ul><h4>Che cosa ha tenuto fermi</h4><ul><li>Un agente resta muto per due ore e 35 minuti, la sera.</li><li>Errori nostri nel gestire il computer delle prove.</li><li>Per le cinque ore senza segni la causa non è registrata.</li></ul><h4>Dove sono andate le ore</h4><p>Scrivere il prodotto 1,9; scrivere le prove 11; verificare 7,1; preparare le regole 0,8; attese 2,6; altro 0,5. <span class="liv">stima, da un resoconto</span></p><p class="glossa">109 salvataggi, 37 scelte annotate <span class="liv">misurato</span></p></div></details>
+  <details class="giorno" id="giorno-27"><summary><span class="quando">27 dic<small>domenica</small></span><span class="ventiquattro" role="img" aria-label="21 ore attive, 3 senza segni"><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i></i><i class="si"></i><i></i><i class="si"></i><i></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i></span><span class="frase">Le correzioni cominciano a entrare. Alle 22:26 si cambia passo: traguardi più piccoli.<span class="entrato"><svg aria-hidden="true"><use href="#i-fatto"/></svg>Entrate: 3 parti della correzione</span></span><span class="tot">21 <small>ore</small></span><svg class="freccia" aria-hidden="true"><use href="#i-giu"/></svg></summary>
+    <div class="dentro"><h4>Che cosa si è fatto</h4><ul><li>Le correzioni alla parte centrale entrano una alla volta nella versione di lavoro.</li><li>Alle 22:26 il taglio: per ogni pezzo un primo traguardo più piccolo, una sola verifica, una sola lettura finale del revisore.</li></ul><h4>Che cosa è entrato</h4><ul><li>Tre parti della correzione: alle 10:09, alle 16:50 e alle 19:37.</li></ul><h4>Che cosa ha tenuto fermi</h4><ul><li>Il revisore non risponde dalle 23:20 della sera prima fino al mattino.</li><li>Circa due ore perse, nella notte, per tre agenti fermi in silenzio.</li><li>La sera le prove con programmi veri sono ferme da due ore: sul computer lavora un'altra sessione.</li></ul><h4>Dove sono andate le ore</h4><p>Scrivere il prodotto 5,2; scrivere le prove 2,9; verificare 9,5; preparare le regole 1,1; attese 5,3. <span class="liv">stima, da un resoconto</span></p><p class="glossa">100 salvataggi, 22 scelte annotate <span class="liv">misurato</span></p></div></details>
+  <details class="giorno" id="giorno-28"><summary><span class="quando">28 dic<small>lunedì</small></span><span class="ventiquattro" role="img" aria-label="23 ore attive, 1 senza segni"><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i></i><i class="si"></i><i class="si"></i></span><span class="frase">La svolta: sette pezzi su undici in un giorno. Si va dall'ingresso al PDF.<span class="entrato"><svg aria-hidden="true"><use href="#i-fatto"/></svg>Entrati: 7 pezzi, in prima versione</span></span><span class="tot">23 <small>ore</small></span><svg class="freccia" aria-hidden="true"><use href="#i-giu"/></svg></summary>
+    <div class="dentro"><h4>Che cosa si è fatto</h4><ul><li>Dopo il taglio della sera prima, i pezzi pronti entrano uno dopo l'altro.</li><li>La sera il percorso dall'ingresso al PDF è nella versione di lavoro.</li></ul><h4>Che cosa è entrato</h4><ul><li>03:23 · La parte centrale e le pagine, con dati di prova.</li><li>05:28 · Il motore dell'indagine.</li><li>08:04 · L'accesso, con i sei ruoli.</li><li>09:41 · La ripresa dopo un guasto.</li><li>14:51 · Il catalogo degli acquisti, e il saldo.</li><li>La sera: le pagine collegate alla piattaforma, e la parte del controllo rapido che non si vede.</li></ul><h4>Che cosa ha tenuto fermi</h4><ul><li>Un solo computer per le prove. Fra le 9 e le 21, in 6,7 ore su 12 c'era almeno un agente in fila.</li></ul><h4>Dove sono andate le ore</h4><p>Scrivere il prodotto 4,2; scrivere le prove 1,3; verificare 12,6; preparare le regole 0,3; attese 2,8; altro 0,1 (fino alle 21:12). <span class="liv">stima, da un resoconto</span></p><p class="glossa">291 salvataggi, 28 scelte annotate <span class="liv">misurato</span></p></div></details>
+  <details class="giorno" id="giorno-29"><summary><span class="quando">29 dic<small>martedì</small></span><span class="ventiquattro" role="img" aria-label="14 ore attive, 9 ferme per errore, 1 senza segni"><i class="fe"></i><i class="fe"></i><i class="fe"></i><i class="fe"></i><i class="fe"></i><i class="fe"></i><i class="fe"></i><i class="fe"></i><i class="fe"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i></span><span class="frase">Nove ore ferme per un errore nostro. Poi il controllo rapido si completa.<span class="entrato"><svg aria-hidden="true"><use href="#i-fatto"/></svg>Entrate: 5 parti del prodotto</span></span><span class="tot">14 <small>ore</small></span><svg class="freccia" aria-hidden="true"><use href="#i-giu"/></svg></summary>
+    <div class="dentro"><h4>Che cosa si è fatto</h4><ul><li>Il cliente può chiedere un controllo rapido, leggerlo e continuare nel dossier.</li><li>Alle 23:51 parte il giro finale di tutte le prove.</li></ul><h4>Che cosa è entrato</h4><ul><li>11:53 · Le pagine del controllo rapido.</li><li>17:03 · Le frasi per quando un controllo si ferma.</li><li>19:12 · Il nome della società, da leggere prima di confermare.</li><li>20:56 · Se il controllo rapido si guasta, il cliente riprende subito ciò che ha speso.</li><li>23:14 · Le date vere dei dati nel fascicolo.</li></ul><h4>Che cosa ha tenuto fermi</h4><ul><li><b>Fermi dalle 00:02 alle 08:59, per errore nostro.</b> Dopo uno sbaglio di procedura abbiamo fermato tutto, invece della sola parte toccata.</li></ul><h4>Dove sono andate le ore</h4><p>La divisione per voce non è registrata per questo giorno.</p><p class="glossa">138 salvataggi, 18 scelte annotate <span class="liv">misurato</span></p></div></details>
+  <details class="giorno" id="giorno-30"><summary><span class="quando">30 dic<small>mercoledì</small></span><span class="ventiquattro" role="img" aria-label="15 ore attive, 5 ferme per errore, 4 senza segni"><i></i><i class="si"></i><i class="si"></i><i></i><i class="si"></i><i class="si"></i><i></i><i></i><i class="si"></i><i class="fe"></i><i class="fe"></i><i class="fe"></i><i class="fe"></i><i class="fe"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i></span><span class="frase">All'alba si chiude la dimostrazione. Cinque ore ferme, poi si riparte sugli otto blocchi.<span class="entrato"><svg aria-hidden="true"><use href="#i-fatto"/></svg>Entrate: 3 consegne</span></span><span class="tot">15 <small>ore</small></span><svg class="freccia" aria-hidden="true"><use href="#i-giu"/></svg></summary>
+    <div class="dentro"><h4>Che cosa si è fatto</h4><ul><li>Nella notte il giro finale: 462 gruppi di prove su 463, 10.327 prove superate.</li><li>05:41 · Chiusa la dimostrazione ridotta: undici percorsi dall'inizio alla fine.</li><li>14:13 · Riparte il lavoro, sugli otto blocchi.</li></ul><h4>Che cosa è entrato</h4><ul><li>16:49 · Persone.</li><li>19:48 · Gli acquisti incerti.</li><li>21:59 · Il parere legale, prima parte.</li></ul><h4>Che cosa ha tenuto fermi</h4><ul><li><b>Fermi dalle 09:10 alle 14:02, per errore nostro.</b> Avevamo preso la dimostrazione per la fine del lavoro.</li><li>Nella notte le prove giravano: per questo due caselle vuote, alle 0 e alle 3, non sono ore ferme.</li></ul><h4>Dove sono andate le ore</h4><p>La divisione per voce non è registrata per questo giorno.</p><p class="glossa">212 salvataggi, 10 scelte annotate <span class="liv">misurato</span></p></div></details>
+  <details class="giorno" id="giorno-31"><summary><span class="quando">31 dic<small>giovedì</small></span><span class="ventiquattro" role="img" aria-label="23 ore attive"><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="fu"></i></span><span class="frase">Il giorno più pieno: il blocco Versioni entra per intero, il Guardiano quasi.<span class="entrato"><svg aria-hidden="true"><use href="#i-fatto"/></svg>Entrate: 9 consegne</span></span><span class="tot">23 <small>ore</small></span><svg class="freccia" aria-hidden="true"><use href="#i-giu"/></svg></summary>
+    <div class="dentro"><h4>Che cosa si è fatto</h4><ul><li>Mattina e notte: il parere legale, la ripresa a metà, il conto della spesa.</li><li>Pomeriggio e sera: le pagine per aggiornare, annullare e confrontare i dossier; gli avvisi; i prezzi esatti.</li></ul><h4>Che cosa è entrato</h4><ul><li>Nove consegne, dalle 01:32 alle 22:52. Sono <a href="#consegne">qui, una per una</a>.</li></ul><h4>Che cosa ha tenuto fermi</h4><ul><li>Il revisore ferma quattro volte l'ingresso, sempre su casi veri. Rifare è costato due ore e 45 minuti <span class="liv">letto</span>.</li><li>Una consegna già corretta aspetta 72 minuti il computer delle prove, per 16 minuti di lavoro <span class="liv">letto</span>.</li><li>Un agente resta fermo un'ora, nella notte.</li></ul><h4>Dove sono andate le ore</h4><p>La divisione per voce non è registrata per questo giorno.</p><p class="glossa">611 salvataggi, 11 scelte annotate <span class="liv">misurato</span></p></div></details>
+  <p class="nota">«Nessun segno» non vuol dire fermi: qualcuno poteva lavorare senza salvare. «Attiva» non vuol dire piena: un solo segno basta. Ciò che è successo ogni giorno viene dal registro del lavoro.</p>
+</section>
+
+<section id="ore">
+  <h2>Dove sono andate le ore</h2>
+  <p class="intro">Le prime 127 ore e mezza, dal via alla sera del 28 dicembre. Vengono da un resoconto di quel giorno, che le stima dai registri <span class="liv">stima, da un resoconto</span>. Se più agenti lavoravano insieme, l'ora è divisa fra loro. Dal 29 al 31 questa divisione non è registrata.</p>
+  <div class="divisa" role="img" aria-label="Scrivere il prodotto 45,6 ore; scrivere le prove 24,6; verificare e unire 37,6; preparare le regole e altro 5,2; attese 14,5">
+    <span class="a1" style="flex:45.6">36%</span><span class="a2" style="flex:24.6">19%</span><span class="a3" style="flex:37.6">29%</span><span class="a4" style="flex:5.2">4%</span><span class="a5" style="flex:14.5">11%</span>
+  </div>
+  <ul class="voci">
+    <li class="a1"><b>Costruire</b><strong>45,6 ore</strong>Scrivere il prodotto, correzioni comprese.</li>
+    <li class="a2"><b>Scrivere le prove</b><strong>24,6 ore</strong>E gli strumenti per farle girare.</li>
+    <li class="a3"><b>Verificare</b><strong>37,6 ore</strong>Un secondo agente controlla, poi si unisce al resto.</li>
+    <li class="a4"><b>Preparare le regole</b><strong>5,2 ore</strong>Disegni e piani prima del codice: 4,6. Altro: 0,6.</li>
+    <li class="a5"><b>Attese</b><strong>14,5 ore</strong>Agenti fermi in silenzio 6,6. Il revisore 3,4. Il resto: passaggi di mano, pause, fila per il computer.</li>
+  </ul>
+
+  <h3 class="sottotit">Costruire e rifare</h3>
+  <p class="intro">Le stesse ore, guardate in un altro modo: le prime 103, fino alla sera del 27 dicembre <span class="liv">letto in un resoconto</span>.</p>
+  <div class="divisa" role="img" aria-label="37 ore e mezza per costruire la parte centrale, 65 ore e mezza per correggerla">
+    <span class="a1" style="flex:37.5">Costruire: 37,5 ore</span><span class="a5" style="flex:65.5">Correggere: 65,5 ore</span>
+  </div>
+
+  <div class="due">
+    <div><h3>Che cosa ha rallentato di più</h3><ul>
+      <li><b>Le correzioni alla parte centrale.</b> Erano difetti veri: un doppio pagamento, permessi scaduti, un'indagine sana che poteva essere fermata.</li>
+      <li><b>Due fermi per errore nostro:</b> quasi 14 ore, fra il 29 e il 30 dicembre <span class="liv">letto</span>.</li>
+      <li><b>Un solo computer per le prove.</b> Il 31, in quattro verifiche, è stato occupato 277 minuti, e le prove ne hanno usati 166 <span class="liv">letto, somma nostra</span>.</li>
+      <li><b>Gli agenti che si fermano in silenzio:</b> 6,6 ore fino al 28 <span class="liv">stima, da un resoconto</span>.</li></ul></div>
+    <div><h3>Che cosa abbiamo cambiato</h3><ul>
+      <li><b>Dal 27 sera, traguardi più piccoli.</b> Una sola verifica e una sola lettura finale. Il giorno dopo sono entrati sette pezzi.</li>
+      <li><b>Dal 28, il computer delle prove va a turni.</b> Dal 31 lo si tiene solo mentre le prove girano.</li>
+      <li><b>Dal 31, prima le regole e poi il codice.</b> Sui prezzi la verifica non ha trovato difetti del prodotto.</li>
+      <li><b>Dopo un errore si ferma solo ciò che l'errore tocca.</b> E un traguardo intermedio non è la fine.</li></ul></div>
+  </div>
+</section>
 
 <section id="tappa-a">
   <h2>Tappa A · Funziona in locale: gli otto blocchi</h2>
@@ -263,9 +361,8 @@ h4{margin:0; font-size:16px; font-weight:600}
   <details class="blocco" id="blocco-3" data-s="corso">
     <summary><span class="num">3</span><span class="tit"><span class="nome">Guardiano e ripresa</span><small>Il Guardiano compra i dati dai fornitori e tiene il conto della spesa di ogni indagine contro un tetto. Un acquisto incerto si chiarisce prima di riprovare. Un'indagine interrotta riparte da dove era arrivata.</small></span><span class="stato quasi"><svg aria-hidden="true"><use href="#i-quasi"/></svg>Quasi</span><svg class="freccia" aria-hidden="true"><use href="#i-giu"/></svg></summary>
     <div class="dentro"><ul>
-      <li><b>Entrati:</b> acquisti incerti (30 dicembre), ripresa a metà e conto della spesa del modello (31 dicembre).</li>
-      <li><b>All'ultimo giro di verifica stasera:</b> i prezzi esatti al millesimo di euro.</li>
-      <li><b>Poi:</b> il listino vero dei fornitori, e gli ordini lenti.</li></ul>
+      <li><b>Entrati:</b> acquisti incerti (30 dicembre), ripresa a metà, conto della spesa del modello e prezzi esatti al millesimo di euro (31 dicembre).</li>
+      <li><b>Mancano:</b> il listino vero dei fornitori, e gli ordini lenti.</li></ul>
       
       <h4>Le regole, in parole piane</h4><ul>
       <li>Un acquisto di dati rimasto senza risposta resta contato finché una persona non lo chiarisce. Mai comprare due volte lo stesso dato.</li>
@@ -277,7 +374,7 @@ h4{margin:0; font-size:16px; font-weight:600}
       <li><time>30 dic, 19:48</time><div><b>Gli acquisti incerti.</b> Un difetto sul denaro trovato dal revisore leggendo il codice, misurato e chiuso prima dell'ingresso.</div></li>
       <li><time>31 dic, 04:28</time><div><b>La ripresa a metà.</b></div></li>
       <li><time>31 dic, 13:38</time><div><b>Il conto della spesa del modello, le ricerche sul web, le date.</b><ul><li>Otto difetti sul denaro trovati e chiusi prima dell'ingresso, due dal revisore.</li><li>26 difese tolte una per una, e ogni volta una prova è caduta, come deve.</li><li>1.331 prove già esistenti confrontate prima e dopo: nessuna peggiorata.</li></ul></div></li>
-      <li><time>Stasera, all'ultimo giro</time><div><b>I prezzi esatti.</b> I prezzi veri dei fornitori arrivano al millesimo di euro; prima il prodotto contava in centesimi interi. Ora mille acquisti da un millesimo fanno un euro esatto, senza arrotondamenti.<ul><li>Prima del codice: la regola letta da un lettore indipendente (23 osservazioni, sette su un conto che sarebbe uscito sbagliato) e dal revisore.</li><li>Verifica finita alle 21:47 senza difetti del prodotto: 62 prove alla cieca, 37 del verificatore, 15 dell'autore, 21 difese.</li><li>La modifica applicata a dati di prima: importi uguali cifra per cifra.</li><li>Poi una regola in più, decisa con il revisore in due minuti su un caso trovato dal verificatore: una ricompra rifiutata per il tetto segna il dossier «con limiti», ma da sola non chiude l'indagine.</li></ul></div></li></ul>
+      <li><time>31 dic, 22:52</time><div><b>I prezzi esatti.</b> I prezzi veri dei fornitori arrivano al millesimo di euro; prima il prodotto contava in centesimi interi. Ora mille acquisti da un millesimo fanno un euro esatto, senza arrotondamenti.<ul><li>Prima del codice: la regola letta da un lettore indipendente (23 osservazioni, sette su un conto che sarebbe uscito sbagliato) e dal revisore.</li><li>Verifica finita alle 21:47 senza difetti del prodotto: 62 prove alla cieca, 37 del verificatore, 15 dell'autore, 21 difese.</li><li>La modifica applicata a dati di prima: importi uguali cifra per cifra.</li><li>Poi una regola in più, decisa con il revisore in due minuti su un caso trovato dal verificatore: una ricompra rifiutata per il tetto segna il dossier «con limiti», ma da sola non chiude l'indagine.</li></ul></div></li></ul>
       <h4>Che cosa manca</h4><ul>
       <li>Il listino vero dei fornitori (22 voci: 16 con il prezzo letto dai listini, e di queste 2 smentite da una prova; 2 dedotte; 4 ancora ignote).</li>
       <li>Gli ordini lenti, quelli a cui il fornitore risponde dopo ore.</li></ul>
@@ -333,14 +430,14 @@ h4{margin:0; font-size:16px; font-weight:600}
 </section>
 
 <section id="consegne">
-  <h2>Le undici consegne</h2>
-  <p class="intro">Tre consegne il 30 dicembre, otto il 31. In media una ogni due ore e 54 minuti.</p>
-  <div class="tempo" role="group" aria-label="Linea del tempo delle undici consegne, per blocco">
-    <div class="assi"><b></b><div><span style="left:0;margin-left:-11px">30 dic, 14:13</span><span style="left:30.7%;margin-left:6px">31 dicembre</span><span style="right:0;margin-right:-11px">22:03</span></div></div>
-    <div class="corsia"><span>1 · Persone</span><div class="pista"><a href="#blocco-1" style="left:8.2%" title="30 dic, 16:49 · Colleghi, ruoli, accesso tolto">1</a></div></div>
-    <div class="corsia"><span>3 · Guardiano</span><div class="pista"><a href="#blocco-3" style="left:17.5%" title="30 dic, 19:48 · Gli acquisti incerti">2</a><a href="#blocco-3" style="left:44.8%" title="31 dic, 04:28 · La ripresa a metà di un'indagine interrotta">5</a><a href="#blocco-3" style="left:73.6%" title="31 dic, 13:38 · Il conto della spesa del modello, le ricerche sul web, le date dei dati, «con limiti»">7</a></div></div>
-    <div class="corsia"><span>4 · Versioni</span><div class="pista"><a href="#blocco-4" style="left:49.6%" title="31 dic, 06:01 · Aggiornare un dossier e annullare una richiesta: la parte che non si vede">6</a><a href="#blocco-4" style="left:76.2%" title="31 dic, 14:28 · Storia, differenze e avvisi: la parte che non si vede">8</a><a href="#blocco-4" style="left:82%" title="31 dic, 16:20 · «Un rifiuto è definitivo»">9</a><a href="#blocco-4" style="left:89%" title="31 dic, 18:33 · Le pagine dei due comandi">10</a><a href="#blocco-4" style="left:100%" title="31 dic, 22:03 · Le pagine di lettura">11</a></div></div>
-    <div class="corsia"><span>5 · Parere legale</span><div class="pista"><a href="#blocco-5" style="left:24.4%" title="30 dic, 21:59 · Chiedere e assegnare un parere (a funzione spenta)">3</a><a href="#blocco-5" style="left:35.5%" title="31 dic, 01:32 · Prendere in carico, allegare, chiudere (a funzione spenta)">4</a></div></div>
+  <h2>Le dodici consegne</h2>
+  <p class="intro">Tre consegne il 30 dicembre, nove il 31. In media una ogni due ore e 43 minuti.</p>
+  <div class="tempo" role="group" aria-label="Linea del tempo delle dodici consegne, per blocco">
+    <div class="assi"><b></b><div><span style="left:0;margin-left:-11px">30 dic, 14:13</span><span style="left:30%;margin-left:6px">31 dicembre</span><span style="right:0;margin-right:-11px">22:52</span></div></div>
+    <div class="corsia"><span>1 · Persone</span><div class="pista"><a href="#blocco-1" style="left:8%" title="30 dic, 16:49 · Colleghi, ruoli, accesso tolto">1</a></div></div>
+    <div class="corsia"><span>3 · Guardiano</span><div class="pista"><a href="#blocco-3" style="left:17.1%" title="30 dic, 19:48 · Gli acquisti incerti">2</a><a href="#blocco-3" style="left:43.6%" title="31 dic, 04:28 · La ripresa a metà di un'indagine interrotta">5</a><a href="#blocco-3" style="left:71.7%" title="31 dic, 13:38 · Il conto della spesa del modello, le ricerche sul web, le date dei dati, «con limiti»">7</a><a href="#blocco-3" style="left:100%" title="31 dic, 22:52 · I prezzi esatti al millesimo di euro">12</a></div></div>
+    <div class="corsia"><span>4 · Versioni</span><div class="pista"><a href="#blocco-4" style="left:48.4%" title="31 dic, 06:01 · Aggiornare un dossier e annullare una richiesta: la parte che non si vede">6</a><a href="#blocco-4" style="left:74.3%" title="31 dic, 14:28 · Storia, differenze e avvisi: la parte che non si vede">8</a><a href="#blocco-4" style="left:80%" title="31 dic, 16:20 · «Un rifiuto è definitivo»">9</a><a href="#blocco-4" style="left:86.8%" title="31 dic, 18:33 · Le pagine dei due comandi">10</a><a href="#blocco-4" style="left:97.5%" title="31 dic, 22:03 · Le pagine di lettura">11</a></div></div>
+    <div class="corsia"><span>5 · Parere legale</span><div class="pista"><a href="#blocco-5" style="left:23.8%" title="30 dic, 21:59 · Chiedere e assegnare un parere (a funzione spenta)">3</a><a href="#blocco-5" style="left:34.7%" title="31 dic, 01:32 · Prendere in carico, allegare, chiudere (a funzione spenta)">4</a></div></div>
   </div>
   <details class="piccola" style="margin-top:18px"><summary><span class="tit">Che cosa è entrato, una per una</span><svg class="freccia" aria-hidden="true"><use href="#i-giu"/></svg></summary>
     <div class="dentro">
@@ -357,6 +454,7 @@ h4{margin:0; font-size:16px; font-weight:600}
       <li><time>9 · 31 dic, 16:20</time><div><a href="#blocco-4">Versioni</a>. «Un rifiuto è definitivo»: una richiesta rifiutata non può più essere registrata da una copia arrivata in ritardo.</div></li>
       <li><time>10 · 31 dic, 18:33</time><div><a href="#blocco-4">Versioni</a>. Le pagine dei due comandi: «Aggiorna il dossier» e «Annulla la richiesta».</div></li>
       <li><time>11 · 31 dic, 22:03</time><div><a href="#blocco-4">Versioni</a>. Le pagine di lettura: storia, differenze fra versioni, campanella degli avvisi.</div></li>
+      <li><time>12 · 31 dic, 22:52</time><div><a href="#blocco-3">Guardiano</a>. I prezzi esatti al millesimo di euro.</div></li>
     </ul></div></details>
 </section>
 
@@ -380,8 +478,7 @@ h4{margin:0; font-size:16px; font-weight:600}
 <section id="passi">
   <h2>I prossimi passi</h2>
   <ol class="passi">
-    <li><div><b>Stanotte:</b> entrano i prezzi esatti, se l'ultimo giro è verde.</div></li>
-    <li><div><b>Subito dopo:</b> il giro di tutte le prove del prodotto, entro le 10:15 del 1° gennaio. Si fa ogni quattro o cinque consegne, per vedere che nulla di vecchio si sia rotto.</div></li>
+    <li><div><b>Stanotte:</b> il giro di tutte le prove del prodotto, partito alle 22:56; nessun'altra consegna entra finché non finisce. Si fa ogni quattro o cinque consegne, per vedere che nulla di vecchio si sia rotto.</div></li>
     <li><div><b>Poi, nell'ordine:</b> il listino vero; gli ordini lenti; la console e le pagine dell'amministratore; la continuità; i ritocchi e la vista da telefono; la chiusura.</div></li>
     <li><div><b>Gli inviti,</b> appena arriva la <a href="#decisione-1">decisione 1</a>.</div></li>
   </ol>
@@ -408,7 +505,7 @@ h4{margin:0; font-size:16px; font-weight:600}
 
 <section id="metodo">
   <details class="piccola"><summary><span class="tit">Come lavoriamo</span><svg class="freccia" aria-hidden="true"><use href="#i-giu"/></svg></summary>
-    <div class="dentro"><p>Una squadra di agenti di intelligenza artificiale, con ruoli separati:</p><ul><li>chi scrive il codice;</li><li>chi scrive le prove senza vedere il codice;</li><li>chi verifica dal vero, in un browser, senza aver scritto né l'uno né le altre;</li><li>un revisore indipendente che cerca il caso che smentisce il risultato.</li></ul><p>Un pezzo entra nel prodotto solo dopo tutti e quattro.</p><p><b>Un fatto di oggi:</b> sulle ultime due consegne il revisore ha fermato l'ingresso quattro volte, ogni volta su un caso vero riprodotto da lui. Tutti corretti prima di entrare. Nessuno toccava il denaro dei clienti.</p>
+    <div class="dentro"><p>Una squadra di agenti di intelligenza artificiale, con ruoli separati:</p><ul><li>chi scrive il codice;</li><li>chi scrive le prove senza vedere il codice;</li><li>chi verifica dal vero, in un browser, senza aver scritto né l'uno né le altre;</li><li>un revisore indipendente che cerca il caso che smentisce il risultato.</li></ul><p>Un pezzo entra nel prodotto solo dopo tutti e quattro.</p><p><b>Un fatto di oggi:</b> sulle due consegne di pagine della sera il revisore ha fermato l'ingresso quattro volte, ogni volta su un caso vero riprodotto da lui. Tutti corretti prima di entrare. Nessuno toccava il denaro dei clienti.</p>
     <h4>L'ordine per ogni pezzo delicato</h4><ol style="padding-left:1.2em">
       <li>Prima una tabella dei casi; poi le regole in una pagina; poi un lettore indipendente che cerca i punti deboli; poi il revisore; solo allora il codice. In parallelo, qualcuno scrive le prove senza vedere il codice.</li>
       <li>Poi un verificatore diverso, che fissa i suoi casi prima di aprire il codice, prova dal vero, e toglie le difese una per una per vedere se una prova se ne accorge.</li>
@@ -419,7 +516,7 @@ h4{margin:0; font-size:16px; font-weight:600}
     <h4>Quanto è costato</h4><p>In questa tappa il prodotto non ha speso nulla: nessun cloud, nessun modello vero chiamato dal prodotto, nessun fornitore vero.</p></div></details>
 </section>
 
-<footer>Rapporto interno · aggiornato al 31 dicembre 2026, ore 22:30 · dati di prova inventati · nessuna persona o società reale.</footer>
+<footer>Rapporto interno · aggiornato al 31 dicembre 2026, ore 23:07 · dati di prova inventati · nessuna persona o società reale.</footer>
 </main>
 
 <dialog id="lente" aria-label="Schermata ingrandita"><button type="button" class="tasto">Chiudi</button><img src="dossier.png" alt=""></dialog>
